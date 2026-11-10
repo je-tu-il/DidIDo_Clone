@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Did I Do? — Sérénité & Vérifications Quotidiennes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-primary: #070b14; --bg-card: #0f1626; --border: #1e293f; --accent: #10b981; --text-main: #f8fafc; --text-muted: #94a3b8; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-primary); color: var(--text-main); padding: 24px; max-width: 680px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 24px; }
+        h1 { font-size: 24px; font-weight: 800; }
+        .list { display: flex; flex-direction: column; gap: 12px; }
+        .item { background: var(--bg-card); border: 2px solid var(--border); border-radius: 14px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.15s; }
+        .item.done { border-color: var(--accent); background: rgba(16, 185, 129, 0.08); }
+        .btn-check { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 900; }
+        .item.done .btn-check { background: var(--accent); border-color: var(--accent); color: black; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Did I Do?</h1>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Zéro doute mental : confirmez et horodatez vos gestes quotidiens en 1 tap.</p>
+    </header>
+
+    <div class="list" id="checksList"></div>
+
+    <script>
+        async function loadChecks() {
+            const res = await fetch('/api/checks');
+            const d = await res.json();
+            const list = document.getElementById('checksList');
+            list.innerHTML = '';
+            d.checks.forEach(c => {
+                const row = document.createElement('div');
+                row.className = 'item ' + (c.checked_today ? 'done' : '');
+                row.onclick = () => toggleCheck(c.id);
+                row.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 14px;">
+                        <span style="font-size: 24px;">${c.icon}</span>
+                        <div>
+                            <div style="font-size: 15px; font-weight: 700;">${c.title}</div>
+                            <div style="font-size: 12px; color: #94a3b8;">${c.last_checked ? 'Fait à ' + c.last_checked : 'Non vérifié'} • Série : ${c.streak} j.</div>
+                        </div>
+                    </div>
+                    <div class="btn-check">${c.checked_today ? '✓' : ''}</div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        async function toggleCheck(id) {
+            await fetch('/api/toggle_check', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({id})
+            });
+            loadChecks();
+        }
+        window.onload = loadChecks;
+    </script>
+</body>
+</html>
