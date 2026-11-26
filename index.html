@@ -6,16 +6,17 @@
   <meta name="description" content="Did I Do? — Sérénité & Vérifications Quotidiennes — Application interactive et démonstration en ligne.">
     <link rel="stylesheet" href="fonts/fonts.css">
     <style>
-        :root { --bg-primary: #070b14; --bg-card: #0f1626; --border: #1e293f; --accent: #10b981; --text-main: #f8fafc; --text-muted: #94a3b8; }
+        :root { --bg-primary: #efeadd; --bg-card: #fffaf0; --border: #a49d8e; --accent: #10b981; --text-main: #212723; --text-muted: #514e45; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-primary); color: var(--text-main); padding: 24px; max-width: 680px; margin: 0 auto; }
         header { text-align: center; margin-bottom: 24px; }
         h1 { font-size: 24px; font-weight: 800; }
         .list { display: flex; flex-direction: column; gap: 12px; }
-        .item { background: var(--bg-card); border: 2px solid var(--border); border-radius: 14px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.15s; }
+        .item { background: var(--bg-card); border: 2px solid var(--border); border-radius: 5px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.15s; }
         .item.done { border-color: var(--accent); background: rgba(16, 185, 129, 0.08); }
         .btn-check { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 900; }
         .item.done .btn-check { background: var(--accent); border-color: var(--accent); color: black; }
+    h1, h2 { font-family: Georgia, serif; }
     </style>
 </head>
 <body>
@@ -41,7 +42,7 @@
                         <span style="font-size: 24px;">${c.icon}</span>
                         <div>
                             <div style="font-size: 15px; font-weight: 700;">${c.title}</div>
-                            <div style="font-size: 12px; color: #94a3b8;">${c.last_checked ? 'Fait à ' + c.last_checked : 'Non vérifié'} • Série : ${c.streak} j.</div>
+                            <div style="font-size: 12px; color: #514e45;">${c.last_checked ? 'Fait à ' + c.last_checked : 'Non vérifié'} • Série : ${c.streak} j.</div>
                         </div>
                     </div>
                     <div class="btn-check">${c.checked_today ? '✓' : ''}</div>
